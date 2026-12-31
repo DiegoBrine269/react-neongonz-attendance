@@ -1,0 +1,11 @@
+services:
+  attendance:
+    build:
+      context: .
+      args:
+        # Se leen del .env que está junto a este archivo
+        VITE_API_URL: ${VITE_API_URL:?Falta VITE_API_URL en el .env}
+        VITE_CLOCK_KEY: ${VITE_CLOCK_KEY:?Falta VITE_CLOCK_KEY en el .env}
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"
